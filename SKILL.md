@@ -37,8 +37,8 @@ The server is stateless between calls except for a small per-process cache of th
 | --- | --- |
 | `read_tiff` | shape (rows, cols, bands), wavelength range, pixel size, layers, warnings |
 | `compute_mapping` | per-pixel map for any mapping mode; optional PNG (with export preset) and/or `.npy` |
-| `get_spectrum` | pixel spectrum (row+col) or ROI mean spectrum + peak/centroid/total; optional CSV |
-| `fit_spectrum` | multi-peak Gaussian/Lorentzian fit of a pixel or ROI spectrum |
+| `get_spectrum` | pixel spectrum (row+col) or ROI mean spectrum + peak/centroid/total; optional CSV or spectrum PNG (`output_png`) |
+| `fit_spectrum` | multi-peak Gaussian/Lorentzian fit of a pixel or ROI spectrum; optional fitted-spectrum PNG (`output_png`) |
 | `fit_trend` | Varshni / Arrhenius / linear / quadratic / power fit of x/y pairs |
 | `denoise` | SG or PCA denoise statistics for the whole cube |
 | `export_ome_tiff` | write the cube (optionally an ROI crop) as a cropped OME-TIFF |
@@ -75,6 +75,7 @@ Add `band: [400, 500]` for intensity/band_ratio, `roi: [10, 10, 40, 40]` to map 
 - Pixel: `get_spectrum {path, row, col}`
 - ROI mean: `get_spectrum {path, roi}` (add `output_csv` for a file)
 - Fit: `fit_spectrum {path, row, col}` or `{path, roi}`, `model: "gaussian" | "lorentzian"`, `max_peaks` (1..8). Returns peaks with `centre_nm`, `fwhm_nm`, `amplitude`, `rsquare`.
+- Figures: both tools take `output_png` and write a spectrum PNG styled with the GUI's spectrum export preset; `fit_spectrum` adds the fit curve, components and per-peak labels (ROI mode also draws the min-max band).
 
 ### 4. Trend fits
 

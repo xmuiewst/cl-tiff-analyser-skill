@@ -43,9 +43,10 @@ roi (if given), output_png / output_npy (if written).
 | smooth_window | int | no | 1..25 |
 | denoise | string | no | off / sg11 / sg21 / pca4 / pca8 / pca16 |
 | output_csv | string | no | wavelength_nm,intensity CSV |
+| output_png | string | no | rendered spectrum PNG (spectrum export preset) |
 
 Returns: kind (pixel | roi_mean), wavelengths_nm[], intensity[], total,
-peak_wavelength_nm, peak_intensity, centroid_nm, output_csv (if written).
+peak_wavelength_nm, peak_intensity, centroid_nm, output_csv / output_png (if written).
 
 ## fit_spectrum
 
@@ -59,8 +60,10 @@ peak_wavelength_nm, peak_intensity, centroid_nm, output_csv (if written).
 | max_peaks | int 1..8 | no | default 4 |
 | smooth_window | int | no | |
 | denoise | string | no | |
+| output_png | string | no | fitted-spectrum PNG (fit curve, components, peak labels, min-max band on ROI) |
 
-Returns: model, valid, rsquare, baseline, peaks [{centre_nm, fwhm_nm, amplitude, rsquare}].
+Returns: model, valid, rsquare, baseline, peaks [{centre_nm, fwhm_nm, amplitude, rsquare}],
+output_png (if written).
 
 ## fit_trend
 
