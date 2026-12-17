@@ -41,7 +41,7 @@ The server is stateless between calls except for a small per-process cache of th
 | `fit_spectrum` | multi-peak Gaussian/Lorentzian fit of a pixel or ROI spectrum; optional fitted-spectrum PNG (`output_png`) |
 | `fit_trend` | Varshni / Arrhenius / linear / quadratic / power fit of x/y pairs |
 | `denoise` | SG or PCA denoise statistics for the whole cube |
-| `export_ome_tiff` | write the cube (optionally an ROI crop) as a cropped OME-TIFF |
+| `export_ome_tiff` | ODEMIS-compatible OME-TIFF with preview / SEM survey / concurrent layers; `roi` zeroes the spectrum outside the ROI |
 | `get_preset` | current map export preset (background, font, dpi, scale bar, legend frame, grid...) |
 
 Full parameter list: [references/tools.md](references/tools.md).
@@ -84,7 +84,7 @@ Add `band: [400, 500]` for intensity/band_ratio, `roi: [10, 10, 40, 40]` to map 
 ### 5. Denoise and export
 
 - `denoise {path, mode}` returns mean/max delta and the % of changed samples.
-- `export_ome_tiff {path, output, roi?}` writes an ODEMIS-compatible cropped OME-TIFF.
+- `export_ome_tiff {path, output, roi?}` writes an ODEMIS-compatible OME-TIFF keeping the SEM layers; `roi` zeroes the spectrum outside the ROI (grid kept).
 
 ## Pitfalls
 
@@ -93,5 +93,5 @@ Add `band: [400, 500]` for intensity/band_ratio, `roi: [10, 10, 40, 40]` to map 
 - **PNG styling** comes from the GUI's saved Export Preset (`get_preset` shows it: background, font, dpi, scale bar, legend frame, grid). Pass `colormap`, `vmin`, `vmax` explicitly for a stable colour axis.
 - `get_spectrum` returns the full wavelength and intensity arrays (1024 entries typically) in the JSON text - do not print them into a chat response; summarise or write `output_csv`.
 - Only two files are cached per server process; opening a third evicts the oldest.
-- OME-TIFF export writes **cropped** cubes (rows x cols of the ROI) - it does not pad back to the original grid.
+- OME-TIFF export keeps the preview, SEM survey and concurrent layers (same as the GUI export); with `roi` the spectrum is zeroed outside the ROI and the original grid / geometry are kept.
 - The MCP server does not expose the GUI's interactive tools (ROI dialog, line scan, trend panel, guided export windows) - only the 8 functions above.

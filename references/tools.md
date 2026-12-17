@@ -90,10 +90,11 @@ Returns: mode, label, explained_variance (PCA only), stats {mean_delta, max_delt
 | --- | --- | --- | --- |
 | path | string | yes | |
 | output | string | yes | destination .tiff |
-| roi | [r0,c0,r1,c1] | no | crop to this ROI before writing |
+| roi | [r0,c0,r1,c1] | no | zero the spectrum outside this ROI (grid, SEM layers and geometry kept) |
 | denoise | string | no | |
 
-Returns: output, pages, size_bytes, warnings.
+Returns: output, pages (spectral bands + preview + survey + concurrent), size_bytes,
+layers {survey, concurrent, preview}, roi, warnings.
 
 ## get_preset
 
